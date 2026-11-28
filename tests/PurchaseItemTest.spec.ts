@@ -1,6 +1,6 @@
 import { test, expect } from '../fixtures/pomFixtures';
 
-test('Add desired product to cart, verify cart items and checkout the product', async ({ page, addProductsToCart, checkoutItems }) => {
+test('Add desired product to cart, verify cart items and checkout the product @smoke @regression', async ({ authenticatedPage, addProductsToCart, checkoutItems }) => {
   await addProductsToCart.addDesiredProductToCart('Sauce Labs Backpack');
   await addProductsToCart.verifyCartItems('Sauce Labs Backpack');
   await addProductsToCart.checkoutCartItems();

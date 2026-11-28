@@ -1,6 +1,6 @@
 import { test, expect } from '../fixtures/pomFixtures';
 
-test('Add Sauce Labs Backpack to cart, verify, and remove it', async ({ authenticatedPage, addProductsToCart }) => {
+test('Add Sauce Labs Backpack to cart, verify, and remove it @regression', async ({ authenticatedPage, addProductsToCart }) => {
   const productName = 'Sauce Labs Backpack';
   const itemLocator = authenticatedPage.locator('.cart_item').filter({ hasText: productName });
 
