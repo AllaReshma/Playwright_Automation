@@ -64,9 +64,25 @@ pipeline {
 
     post {
         always {
-            // HTML Publisher configuration
+            script {
+                // 1. Delete any existing zip to ensure a fresh archive
+                bat 'if exist playwright-report.zip del /F /Q playwright-report.zip'
+                
+                // 2. Zip the report directory using PowerShell
+                // Using -Path 'playwright-report' ensures the folder itself is retained inside the zip
+                bat '''
+                    if exist playwright-report (
+                        powershell -Command "Compress-Archive -Path 'playwright-report' -DestinationPath 'playwright-report.zip'"
+                    )
+                '''
+                
+                // 3. Archive the zip file so it can be downloaded from the build page
+                archiveArtifacts artifacts: 'playwright-report.zip', allowEmptyArchive: true
+            }
+
+            // Keep the HTML Publisher configuration as requested
             publishHTML([
-                allowMissing: true, // Prevents failure if report folder is not generated
+                allowMissing: true, 
                 alwaysLinkToLastBuild: true,
                 keepAll: true,
                 reportDir: 'playwright-report',
