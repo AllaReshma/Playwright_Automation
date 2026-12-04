@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import * as os from 'node:os';
 
 /**
  * Read environment variables from file.
@@ -30,6 +31,16 @@ export default defineConfig({
       resultsDir: 'allure-results',
       detail: true,
       suiteTitle: true,
+      environmentInfo: {
+        os_platform: os.platform(),
+        os_release: os.release(),
+        node_version: process.version,
+        test_environment: process.env.JENKINS_URL
+          ? 'Jenkins'
+          : process.env.GITHUB_ACTIONS === 'true'
+            ? 'GitHub Actions'
+            : 'Local',
+      },
     },
   ],
 ],
