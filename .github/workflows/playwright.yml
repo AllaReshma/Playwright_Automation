@@ -66,14 +66,14 @@ jobs:
             SUITE_GREP="--grep @regression"
           elif [ "$EVENT" == "workflow_dispatch" ]; then
             if [ "$INPUT_SUITE" == "smoke" ]; then SUITE_GREP="--grep @smoke";
-            elif [ "$INPUT_SUITE" == "regression" ]; then SUITE_GREP="--grep @regression"; fi
+            elif [ "$INPUT_SUITE" == "regression" ]; then SUITE_GREP="--grep @regression"; 
+          fi
           fi
           
           # Browser Logic
           BROWSER_FLAG=""
           if [ "$EVENT" == "push" ]; then
           BROWSER_FLAG="--project=chromium"
-          fi
           elif [ "$EVENT" == "workflow_dispatch" ] && [ "$INPUT_BROWSER" != "all" ]; then
             BROWSER_FLAG="--project=$INPUT_BROWSER"
           fi
