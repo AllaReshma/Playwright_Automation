@@ -10,7 +10,7 @@ const productsToAdd = testCase.products;
     await addProductsToCart.verifyMultipleCartItemsSelected(productsToAdd);
     await addProductsToCart.checkoutCartItems();
     await checkoutItems.fillCheckoutDetails();
-    await checkoutItems.verifyCheckoutOverviewDetails(productsToAdd, subTotal, 'SauceCard', 'Free Pony Express Delivery!');
+    await checkoutItems.verifyCheckoutOverviewDetailsForMultipleProducts(productsToAdd, subTotal, 'SauceCard', 'Free Pony Express Delivery!');
     await checkoutItems.verifyChecoutCmpleteFormDetails('Your order has been dispatched, and will arrive just as fast as the pony can get there!');
 
 // Attach execution details to Allure
