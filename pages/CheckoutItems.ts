@@ -1,6 +1,10 @@
 import {Page, Locator, expect} from '@playwright/test'
+import {Product} from '../types/Product';
+
  export class CheckoutItems {
     private readonly page: Page;
+    private readonly overviewCartItems: Locator;
+    private readonly cartItemsInCheckoutPage: Locator;
     private readonly checkoutPageHeading: Locator;
     private readonly firstNameInputField: Locator;
     private readonly lastNameInputField: Locator;
@@ -18,6 +22,8 @@ import {Page, Locator, expect} from '@playwright/test'
 
     constructor(page : Page){
         this.page = page;
+        this.overviewCartItems = page.locator('.inventory_item_name');
+        this.cartItemsInCheckoutPage = page.locator('.cart_item');
         this.checkoutPageHeading = page.locator('.title');
         this.firstNameInputField = page.getByPlaceholder('First Name');
         this.lastNameInputField = page.getByPlaceholder('Last Name');
@@ -25,7 +31,7 @@ import {Page, Locator, expect} from '@playwright/test'
         this.continueButton = page.locator('#continue');
         this.paymentInformation = page.locator('.summary_value_label').nth(0);
         this.shippingInformation = page.locator('.summary_value_label').nth(1);
-        this.totalPrice = page.locator('.summary_total_label');
+        this.totalPrice = page.locator('.summary_subtotal_label');
         this.finishButton = page.getByRole("button",{name:'Finish'});
         this.checkoutCompleteHeading = page.getByRole("heading", { name: 'Thank you for your order!'});
         this.checkoutCompleteMessage = page.locator('.complete-text'); //Your order has been dispatched, and will arrive just as fast as the pony can get there!
@@ -41,10 +47,24 @@ import {Page, Locator, expect} from '@playwright/test'
         await this.continueButton.click();
     }
 
-    async verifyCheckoutOverviewDetails(paymentinfo: string, shippinginfo: string) {
+    async verifyCheckoutOverviewDetails(products: Product[], expectedSubTotal: number, paymentinfo: string, shippinginfo: string) {
+        //verify total items in checkout overview page
+        await expect(this.overviewCartItems).toHaveCount(products.length);
+        
+        //verify cart items in checkout overview page
+        for(const product of products) {
+            await expect(this.overviewCartItems.filter({hasText: product.name})).toHaveText(product.name);
+            await expect(this.cartItemsInCheckoutPage.filter({hasText: product.name}).locator('.inventory_item_price')).toHaveText(`$${product.price.toFixed(2)}`);
+        }
+
+        //verify payment information
         await expect(this.paymentInformation).toContainText(paymentinfo);
+
+        //verify shipping information
         await expect(this.shippingInformation).toHaveText(shippinginfo);
-        await expect(this.totalPrice).toBeVisible();
+
+        //verify total price
+        await expect(this.totalPrice).toHaveText(`Item total: $${expectedSubTotal.toFixed(2)}`);
         await this.finishButton.click();
     }
     
