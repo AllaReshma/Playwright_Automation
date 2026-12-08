@@ -5,7 +5,7 @@ test('Add desired product to cart, verify cart items and checkout the product @s
   await addProductsToCart.verifyCartItems('Sauce Labs Backpack');
   await addProductsToCart.checkoutCartItems();
   await checkoutItems.fillCheckoutDetails();
-  await checkoutItems.verifyCheckoutOverviewDetails('SauceCard', 'Free Pony Express Delivery!');
+  await checkoutItems.verifyCheckoutOverviewDetailsForSingleItem('Sauce Labs Backpack', 29.99, 'SauceCard', 'Free Pony Express Delivery!');
   await checkoutItems.verifyChecoutCmpleteFormDetails('Your order has been dispatched, and will arrive just as fast as the pony can get there!');
 
   // Attach execution details to the Allure report

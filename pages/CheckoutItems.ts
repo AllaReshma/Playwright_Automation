@@ -47,7 +47,26 @@ import {Product} from '../types/Product';
         await this.continueButton.click();
     }
 
-    async verifyCheckoutOverviewDetails(products: Product[], expectedSubTotal: number, paymentinfo: string, shippinginfo: string) {
+    async verifyCheckoutOverviewDetailsForSingleItem(product: string, expectedSubTotal: number, paymentinfo: string, shippinginfo: string) {
+        //verify total items in checkout overview page
+        await expect(this.overviewCartItems).toHaveCount(1);
+        
+        //verify cart items in checkout overview page
+            await expect(this.overviewCartItems.filter({hasText: product})).toHaveText(product);
+            await expect(this.cartItemsInCheckoutPage.filter({hasText: product}).locator('.inventory_item_price')).toHaveText(`$${expectedSubTotal.toFixed(2)}`);
+
+        //verify payment information
+        await expect(this.paymentInformation).toContainText(paymentinfo);
+
+        //verify shipping information
+        await expect(this.shippingInformation).toHaveText(shippinginfo);
+
+        //verify total price
+        await expect(this.totalPrice).toHaveText(`Item total: $${expectedSubTotal.toFixed(2)}`);
+        await this.finishButton.click();
+    }
+
+    async verifyCheckoutOverviewDetailsForMultipleProducts(products: Product[], expectedSubTotal: number, paymentinfo: string, shippinginfo: string) {
         //verify total items in checkout overview page
         await expect(this.overviewCartItems).toHaveCount(products.length);
         
